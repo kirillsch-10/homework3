@@ -1,0 +1,196 @@
+{
+  "info": {
+    "name": "ВышBuild · ДЗ-3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "studentId",
+      "value": "student-demo"
+    },
+    {
+      "key": "submissionId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 · Новая сдача — выберите demo/A.zip",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/submissions",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "studentId",
+              "type": "text",
+              "value": "{{studentId}}"
+            },
+            {
+              "key": "assignmentId",
+              "type": "text",
+              "value": "hw-3"
+            },
+            {
+              "key": "lastName",
+              "type": "text",
+              "value": "Иванов"
+            },
+            {
+              "key": "firstName",
+              "type": "text",
+              "value": "Иван"
+            },
+            {
+              "key": "submissionId",
+              "type": "text",
+              "value": "{{submissionId}}"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('submissionId', pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 · Продолжить без файла",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/submissions/{{submissionId}}/continue",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "studentId",
+              "type": "text",
+              "value": "{{studentId}}"
+            },
+            {
+              "key": "assignmentId",
+              "type": "text",
+              "value": "hw-3"
+            },
+            {
+              "key": "lastName",
+              "type": "text",
+              "value": "Иванов"
+            },
+            {
+              "key": "firstName",
+              "type": "text",
+              "value": "Иван"
+            },
+            {
+              "key": "submissionId",
+              "type": "text",
+              "value": "{{submissionId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 · Карточка",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/submissions/{{submissionId}}"
+      }
+    },
+    {
+      "name": "4 · Получить результат или завершить Pending",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/submissions/{{submissionId}}/report"
+      }
+    },
+    {
+      "name": "5 · Полный отчёт",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/submissions/{{submissionId}}/report"
+      }
+    },
+    {
+      "name": "6 · Скачать исходники",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/submissions/{{submissionId}}/file"
+      }
+    },
+    {
+      "name": "История студента · all",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}/submissions?assignmentId=hw-3&mode=all"
+      }
+    },
+    {
+      "name": "Задание · all · student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assignments/hw-3/reports?mode=all&scope=student"
+      }
+    },
+    {
+      "name": "История студента · last",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}/submissions?assignmentId=hw-3&mode=last"
+      }
+    },
+    {
+      "name": "Задание · last · student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assignments/hw-3/reports?mode=last&scope=student"
+      }
+    },
+    {
+      "name": "Задание · last · overall",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assignments/hw-3/reports?mode=last&scope=overall"
+      }
+    },
+    {
+      "name": "История студента · best",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}/submissions?assignmentId=hw-3&mode=best"
+      }
+    },
+    {
+      "name": "Задание · best · student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assignments/hw-3/reports?mode=best&scope=student"
+      }
+    },
+    {
+      "name": "Задание · best · overall",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assignments/hw-3/reports?mode=best&scope=overall"
+      }
+    }
+  ]
+}

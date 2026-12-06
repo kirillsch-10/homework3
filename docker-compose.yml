@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: local_admin
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  store:
+    build:
+      context: .
+      dockerfile: src/Store/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Database: "Host=postgres;Database=store;Username=store;Password=store_demo"
+      StoragePath: /data
+    volumes:
+      - artifacts:/data
+  analyze:
+    build:
+      context: .
+      dockerfile: src/Analyze/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Database: "Host=postgres;Database=analyze;Username=analyze;Password=analyze_demo"
+  submission:
+    build:
+      context: .
+      dockerfile: src/Submission/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Database: "Host=postgres;Database=submission;Username=submission;Password=submission_demo"
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - submission
+      - analyze
+      - store
+volumes:
+  pgdata:
+  artifacts:

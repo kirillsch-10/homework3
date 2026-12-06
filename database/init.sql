@@ -1,0 +1,10 @@
+CREATE ROLE store LOGIN PASSWORD 'store_demo';
+CREATE ROLE submission LOGIN PASSWORD 'submission_demo';
+CREATE ROLE "analyze" LOGIN PASSWORD 'analyze_demo';
+CREATE DATABASE store OWNER store;
+CREATE DATABASE submission OWNER submission;
+CREATE DATABASE "analyze" OWNER "analyze";
+REVOKE CONNECT ON DATABASE store, submission, "analyze" FROM PUBLIC;
+GRANT CONNECT ON DATABASE store TO store;
+GRANT CONNECT ON DATABASE submission TO submission;
+GRANT CONNECT ON DATABASE "analyze" TO "analyze";

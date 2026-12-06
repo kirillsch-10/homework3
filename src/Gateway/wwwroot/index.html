@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВышBuild · Проверка сдачи</title><link rel="stylesheet" href="/style.css">
+<header><strong>ВышBuild</strong><span>Проверка домашних работ</span></header>
+<main><section><h1>Сдача работы</h1>
+<form id="upload"><label>ID попытки<input name="submissionId" required></label>
+<div class="pair"><label>ID студента<input name="studentId" required></label><label>Задание<input name="assignmentId" value="hw-3" required></label></div>
+<details><summary>ФИО для первой сдачи</summary><label>Фамилия<input name="lastName"></label><label>Имя<input name="firstName"></label><label>Отчество<input name="patronymic"></label></details>
+<label>Файл с исходниками · до 100 МБ<input type="file" name="file"></label>
+<div class="actions"><button value="submit">Сдать</button><button class="secondary" value="continue">Продолжить</button>
+<button type="button" class="secondary" id="new">Новая попытка</button></div></form></section>
+<section><h2>Карточка проверки</h2><form id="lookup"><label>ID попытки<input id="key" required></label><button>Открыть карточку</button></form>
+<div id="result" aria-live="polite"></div></section></main>
+<script src="/app.js"></script></html>
